@@ -1,0 +1,19 @@
+# Example ~/.config/tidy/config.toml
+
+staging_age_days = 30
+min_confidence = 0.5
+hash_min_size = 1024
+max_scan_depth = 20
+local_only = false
+cache_enabled = true
+
+# staging_dirs = ["Downloads", "Desktop", "tmp"]
+
+[taxonomy]
+Documents = [".pdf", ".doc", ".docx", ".odt", ".txt", ".rtf", ".md", ".epub", ".csv", ".xls", ".xlsx", ".ppt", ".pptx"]
+Photos = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".heic", ".heif", ".bmp", ".tiff", ".tif", ".raw"]
+Audio = [".mp3", ".flac", ".wav", ".aac", ".ogg", ".m4a", ".wma", ".opus"]
+Video = [".mp4", ".mkv", ".avi", ".mov", ".wmv", ".flv", ".webm", ".m4v"]
+Archives = [".zip", ".tar", ".gz", ".tgz", ".bz2", ".xz", ".7z", ".rar", ".iso"]
+Code = [".py", ".js", ".ts", ".rs", ".go", ".c", ".cpp", ".h", ".java", ".sh", ".html", ".css", ".json", ".yaml", ".yml", ".toml"]
+Installers = [".deb", ".rpm", ".AppImage", ".snap", ".flatpak", ".exe", ".msi", ".dmg"]
