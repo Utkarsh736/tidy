@@ -1,7 +1,8 @@
 # tidy demo video
 
-A 48-second walkthrough of `tidy`, built with [fframes](https://github.com/dmtrKovalenko/fframes).
+A 47.5-second walkthrough of `tidy`, built with [fframes](https://github.com/dmtrKovalenko/fframes).
 The video renders from Rust to SVG frames with the Skia Vulkan backend at 1920x1080, 30 fps.
+The rendered result is checked in as `tidy-demo.mp4` (silent, 5 MB).
 
 ## Scenes
 
@@ -39,13 +40,14 @@ offsets (`ApplyScene@1.5s`).
 
 ## Linux build note
 
-The first build downloads a prebuilt FFmpeg archive. If the system `libx264` has a newer ABI
-than the archive (Ubuntu 26.04 ships `x264_encoder_open_165`, the prebuilt archive expects
-163), rebuild FFmpeg from source once:
+The prebuilt FFmpeg archive used by fframes expects x264 ABI 163 (`x264_encoder_open_163`).
+Ubuntu 26.04 ships `libx264.so.165`, so the final link can fail with an undefined reference to
+`x264_encoder_open_163`. Point the linker at a compatible x264 163 build instead:
 
 ```sh
-FFMPEG_FORCE_BUILD=1 cargo build --release
+export RUSTFLAGS="-L native=$HOME/.local/fframes-x264/lib -C link-arg=-Wl,-rpath,$HOME/.local/fframes-x264/lib"
+cargo build --release
 ```
 
-This needs `nasm`, `yasm`, `ninja-build`, `libx264-dev`, `libx265-dev`, `libopus-dev`,
-`libvpx-dev`, `libasound2-dev` and `libclang-dev`.
+The rpath lets the binary load `libx264.so.163` at runtime without `LD_LIBRARY_PATH`. Adjust the
+path if x264 163 lives somewhere else; the commands above pick up the same `RUSTFLAGS`.
