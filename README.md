@@ -8,6 +8,12 @@
 scan → classify → plan → (opt-in) execute → journal → undo
 ```
 
+
+
+https://github.com/user-attachments/assets/15dc17d8-5756-405b-916e-7ebcedaa381c
+
+
+
 ## Design principles
 
 - **Safe by default** — `tidy scan <path>` is always a dry-run.
