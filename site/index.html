@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidy: clean up your directories, stay in control</title>
+  <meta name="description" content="Tidy is a local-first terminal tool for sorting messy folders on Linux. It shows a plan first, moves files only when you say so, quarantines duplicates, and journals every change so you can undo it.">
+  <meta property="og:title" content="Tidy: clean up your directories, stay in control">
+  <meta property="og:description" content="A local-first terminal tool for sorting messy folders. Dry-run by default, quarantine for duplicates, undo from the journal.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/Utkarsh736/tidy">
+  <meta name="theme-color" content="#faf6ef">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Tidy home">
+        <span class="brand-mark" aria-hidden="true">t</span>
+        tidy
+      </a>
+      <nav class="site-nav" aria-label="Page sections">
+        <a href="#demo">Demo</a>
+        <a href="#workflow">How it works</a>
+        <a href="#safety">Safety</a>
+        <a href="#install">Install</a>
+        <a class="nav-github" href="https://github.com/Utkarsh736/tidy" target="_blank" rel="noopener">View on GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Clean up your directories. Stay in control.</h1>
+          <p class="lede">Tidy sorts the files in a folder you point it at. You read the plan before anything moves, you approve each run, and you can undo the last session.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://github.com/Utkarsh736/tidy" target="_blank" rel="noopener">View tidy on GitHub</a>
+            <a class="btn btn-secondary" href="#install">Install from source</a>
+          </div>
+          <ul class="hero-facts">
+            <li><strong>Dry-run by default.</strong> A plain scan writes nothing.</li>
+            <li><strong>Quarantine, not delete.</strong> Duplicates go to <span class="mono">.tidy/trash/</span>.</li>
+            <li><strong>Journaled and undoable.</strong> <span class="mono">tidy undo</span> replays the last session in reverse.</li>
+          </ul>
+        </div>
+
+        <div class="terminal" role="region" aria-label="Example terminal output from a tidy dry run">
+          <div class="terminal-bar">
+            <span>~/Downloads</span>
+            <span class="term-chip">Dry run</span>
+          </div>
+          <pre><code><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads
+<span class="dim">Scanning /home/you/Downloads …
+  Found 9 files, 3 directories.</span>
+
+<span class="dim">Dry-run plan</span>
+<span class="move">MOVE</span>       Downloads/installer.deb
+           → Installers/installer.deb
+<span class="move">MOVE</span>       notes.txt
+           → Documents/notes.txt
+<span class="move">MOVE</span>       report.pdf
+           → Documents/report.pdf
+<span class="move">MOVE</span>       script.py
+           → Code/script.py
+<span class="move">MOVE</span>       song.mp3
+           → Audio/song.mp3
+<span class="move">MOVE</span>       vacation.jpg
+           → Photos/vacation.jpg
+
+<span class="dim">Summary (dry-run): 6 moves, 0 quarantined, 6 skipped</span>
+<span class="dim">This was a dry-run. Re-run with --apply to execute moves.</span></code></pre>
+        </div>
+      </div>
+    </div>
+
+    <section class="section" id="demo" aria-labelledby="demo-heading">
+      <div class="wrap">
+        <h2 id="demo-heading">A full run in 47 seconds</h2>
+        <p class="intro">The clip walks one messy <code>~/Downloads</code> folder from scan to undo: dry run, applied moves, a quarantined duplicate, then <code>tidy undo</code> putting every file back.</p>
+        <div class="video-frame">
+          <video controls preload="metadata" poster="assets/poster.jpg" width="1920" height="1080" aria-label="Video: tidy sorts nine files out of a messy Downloads folder, quarantines a duplicate photo, then undo restores the folder">
+            <source src="assets/tidy-demo.mp4" type="video/mp4">
+            Your browser cannot play this video. <a href="assets/tidy-demo.mp4">Download the demo video</a> or read the steps below.
+          </video>
+        </div>
+        <p class="video-note">Silent, 47 seconds. The written steps below show the same run as text.</p>
+      </div>
+    </section>
+
+    <section class="section" id="workflow" aria-labelledby="workflow-heading">
+      <div class="wrap">
+        <h2 id="workflow-heading">Four commands. You approve each step.</h2>
+        <p class="intro">Each command does one job. The flags decide how far tidy goes, and tidy stops at every gate you have not opened.</p>
+
+        <ol class="steps">
+          <li class="step">
+            <div class="step-text">
+              <span class="step-num">Step 1</span>
+              <h3>Scan and read the plan</h3>
+              <p>Run <code>tidy scan</code> plain. Tidy lists each proposed move with its reason and writes nothing to disk. Read the plan, fix anything you dislike, run it again.</p>
+              <div class="command-row">
+                <code class="command"><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads</code>
+                <button class="copy-btn" type="button" data-copy="tidy scan ~/Downloads" aria-label="Copy command: tidy scan ~/Downloads">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="terminal" role="region" aria-label="Dry run output">
+              <pre><code><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads
+<span class="dim">Found 9 files, 3 directories.</span>
+
+<span class="dim">Dry-run plan</span>
+<span class="move">MOVE</span>       Downloads/installer.deb
+           → Installers/installer.deb
+           <span class="dim">Extension .deb maps to Installers</span>
+<span class="move">MOVE</span>       vacation.jpg
+           → Photos/vacation.jpg
+           <span class="dim">Extension .jpg maps to Photos</span>
+<span class="dim">…
+Summary (dry-run): 6 moves, 0 quarantined, 6 skipped</span></code></pre>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-text">
+              <span class="step-num">Step 2</span>
+              <h3>Apply the moves you approved</h3>
+              <p>Add <code>--apply</code> and tidy asks <code>Apply the plan above?</code> before it touches a file. Answer yes and tidy records each move in <code>.tidy/journal.jsonl</code> before it moves the file.</p>
+              <div class="command-row">
+                <code class="command"><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads --apply</code>
+                <button class="copy-btn" type="button" data-copy="tidy scan ~/Downloads --apply" aria-label="Copy command: tidy scan ~/Downloads --apply">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="terminal" role="region" aria-label="Apply output and journal excerpt">
+              <pre><code><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads --apply
+<span class="dim">Apply the plan above? [y/N] y</span>
+
+<span class="dim">Summary (applied): 6 moves, 0 quarantined</span>
+
+<span class="dim">.tidy/journal.jsonl</span>
+{"op":"move","source":"…/notes.txt",
+ "dest":"…/Documents/notes.txt"}
+{"op":"move","source":"…/report.pdf",
+ "dest":"…/Documents/report.pdf"}</code></pre>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-text">
+              <span class="step-num">Step 3</span>
+              <h3>Quarantine duplicates</h3>
+              <p>Add <code>--delete</code> on top of <code>--apply</code> and tidy also handles duplicates. Tidy keeps the oldest copy and moves each extra copy to <code>.tidy/trash/</code>. The file stays on your disk until you remove it yourself. <code>--delete</code> on its own does nothing: tidy ignores it without <code>--apply</code>.</p>
+              <div class="command-row">
+                <code class="command"><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads --apply --delete</code>
+                <button class="copy-btn" type="button" data-copy="tidy scan ~/Downloads --apply --delete" aria-label="Copy command: tidy scan ~/Downloads --apply --delete">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="terminal" role="region" aria-label="Quarantine output">
+              <pre><code><span class="prompt" aria-hidden="true">$</span> tidy scan ~/Downloads --apply --delete
+<span class="dim">Apply the plan above? [y/N] y</span>
+
+<span class="quarantine">QUARANTINE</span> vacation (1).jpg
+           <span class="dim">Duplicate of vacation.jpg.
+           Same size and same content hash.
+           → .tidy/trash/vacation (1).jpg</span>
+
+<span class="dim">Summary (applied): 1 quarantined</span></code></pre>
+            </div>
+          </li>
+
+          <li class="step">
+            <div class="step-text">
+              <span class="step-num">Step 4</span>
+              <h3>Undo the last session</h3>
+              <p>Run <code>tidy undo</code> inside the folder. Tidy reads the journal, takes the most recent session, and puts every file back in reverse order, including files sitting in <code>.tidy/trash/</code>.</p>
+              <div class="command-row">
+                <code class="command"><span class="prompt" aria-hidden="true">$</span> tidy undo</code>
+                <button class="copy-btn" type="button" data-copy="tidy undo" aria-label="Copy command: tidy undo">
+                  <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+                  <span data-copy-label>Copy</span>
+                </button>
+              </div>
+            </div>
+            <div class="terminal" role="region" aria-label="Undo output">
+              <pre><code><span class="prompt" aria-hidden="true">$</span> tidy undo
+<span class="dim">Undo the last session? [y/N] y</span>
+Restored moves      : 6
+Restored quarantines: 1
+<span class="move">Undo complete.</span></code></pre>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="safety" aria-labelledby="safety-heading">
+      <div class="wrap">
+        <h2 id="safety-heading">How it stays in your control</h2>
+        <p class="intro">Four gates sit between a scan and a changed file. You open each gate yourself, with a flag or a yes.</p>
+
+        <dl class="rules">
+          <div class="rule">
+            <dt>A plain scan changes nothing</dt>
+            <dd><code>tidy scan &lt;path&gt;</code> never writes to the folder you name. Moves need <code>--apply</code>. Quarantine needs <code>--apply --delete</code> together, and <code>--delete</code> alone gets ignored with a warning.</dd>
+          </div>
+          <div class="rule">
+            <dt>You confirm before tidy touches a file</dt>
+            <dd>In a terminal, <code>--apply</code> stops and asks. A script that pipes input in gets a refusal instead: tidy exits with code 2 unless you pass <code>--yes</code>. That refusal keeps automation from applying a plan nobody read.</dd>
+          </div>
+          <div class="rule">
+            <dt>Every change hits the journal first</dt>
+            <dd><strong><code>.tidy/journal.jsonl</code> records each move before tidy makes it.</strong> <code>tidy undo</code> reads the last session from that journal and reverses it.</dd>
+          </div>
+          <div class="rule">
+            <dt>Duplicates go to quarantine</dt>
+            <dd><code>--delete</code> moves extra copies into <strong><code>.tidy/trash/</code></strong> inside the folder you scanned. Tidy never hard-deletes a file. Empty folders show up in the plan as a report; tidy quarantines them only with <code>--delete-empty</code> on top of <code>--apply --delete</code>.</dd>
+          </div>
+          <div class="rule">
+            <dt>Tidy stays inside the folder you name</dt>
+            <dd>The scanner never descends into a symlinked directory and ignores symlinks that point outside the root you pass. It also skips its own <code>.tidy</code> folder.</dd>
+          </div>
+        </dl>
+
+        <h3 class="subsection-heading">How tidy decides what goes where</h3>
+        <p class="intro">File extension picks the folder. The default map creates these subfolders inside the folder you scan:</p>
+
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Default folder map by file extension">
+          <table class="taxonomy">
+            <caption>Default taxonomy</caption>
+            <thead>
+              <tr><th scope="col">Folder</th><th scope="col">Extensions (sample)</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Documents</th><td>.pdf .txt .md .docx .csv .xlsx</td></tr>
+              <tr><th scope="row">Photos</th><td>.jpg .png .heic .webp .raw</td></tr>
+              <tr><th scope="row">Audio</th><td>.mp3 .flac .wav .ogg .opus</td></tr>
+              <tr><th scope="row">Video</th><td>.mp4 .mkv .mov .webm</td></tr>
+              <tr><th scope="row">Archives</th><td>.zip .tar .gz .7z .rar</td></tr>
+              <tr><th scope="row">Code</th><td>.py .js .rs .go .html .json</td></tr>
+              <tr><th scope="row">Installers</th><td>.deb .rpm .AppImage .exe .dmg</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="limits">
+          <div class="limit">
+            <h3>Duplicate means same size, same hash</h3>
+            <p>Tidy groups files by size, hashes the groups that collide, and keeps the oldest copy as the original. The rest count as duplicates.</p>
+          </div>
+          <div class="limit">
+            <h3>Unknown files stay put</h3>
+            <p>A file with an extension outside the map, or an empty file, lands in the plan as skipped. Tidy leaves it where it is.</p>
+          </div>
+          <div class="limit">
+            <h3>Rules you can read, offline</h3>
+            <p>The current CLI ships one classifier: the extension rules above, run locally. No cloud model and no LLM takes part in a scan today. File age never moves a file by itself. Age only annotates the reason for a file already sitting in a staging folder such as Downloads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-heading">
+      <div class="wrap">
+        <h2 id="install-heading">Install tidy 0.1.0 from source</h2>
+        <p class="intro">Tidy 0.1.0 lives on <a class="text-link" href="https://github.com/Utkarsh736/tidy/releases/tag/v0.1.0" target="_blank" rel="noopener">GitHub</a>. No package for tidy exists on PyPI yet, so <code>uv tool install tidy</code> and <code>pipx install tidy</code> install nothing today. Clone the repository and build it with uv:</p>
+
+        <div class="install-block">
+          <div class="install-head">
+            <span>Install from source</span>
+            <button class="copy-btn" type="button" data-copy="git clone https://github.com/Utkarsh736/tidy.git&#10;cd tidy&#10;uv sync&#10;uv run tidy --help" aria-label="Copy install commands">
+              <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="9" height="9" rx="1.5"/><path d="M11 5V3.5A1.5 1.5 0 0 0 9.5 2h-6A1.5 1.5 0 0 0 2 3.5v6A1.5 1.5 0 0 0 3.5 11H5"/></svg>
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <pre><code><span class="prompt" aria-hidden="true">$</span> git clone https://github.com/Utkarsh736/tidy.git
+<span class="prompt" aria-hidden="true">$</span> cd tidy
+<span class="prompt" aria-hidden="true">$</span> uv sync
+<span class="prompt" aria-hidden="true">$</span> uv run tidy --help</code></pre>
+        </div>
+        <p class="copy-status" data-copy-status role="status" aria-live="polite"></p>
+
+        <p class="install-note">Then try a dry run on a folder you can afford to read about: <code>uv run tidy scan ~/Downloads</code>. You can change the folder map in <code>~/.config/tidy/config.toml</code>. Tidy requires Python 3.11 or newer and runs on Linux.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="Back to top">
+            <span class="brand-mark" aria-hidden="true">t</span>
+            tidy
+          </a>
+          <p>A local-first terminal tool for sorting messy directories. Dry-run by default, undoable by design.</p>
+        </div>
+        <nav aria-label="Footer">
+          <ul class="footer-links">
+            <li><a href="https://github.com/Utkarsh736/tidy" target="_blank" rel="noopener">Repository</a></li>
+            <li><a href="https://github.com/Utkarsh736/tidy/releases" target="_blank" rel="noopener">Releases</a></li>
+            <li><a href="https://github.com/Utkarsh736/tidy/blob/main/LICENSE" target="_blank" rel="noopener">License</a></li>
+            <li><a href="https://github.com/Utkarsh736/tidy/issues" target="_blank" rel="noopener">Report an issue</a></li>
+          </ul>
+        </nav>
+      </div>
+      <p class="footer-legal">Tidy 0.1.0. Released under the MIT license. Runs fully offline with deterministic extension-based rules.</p>
+    </div>
+  </footer>
+</body>
+</html>
