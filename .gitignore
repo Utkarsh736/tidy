@@ -30,6 +30,9 @@ htmlcov/
 # tidy runtime (should never be committed from a real run)
 .tidy/
 
+# Local review screenshots for the landing page
+shots/
+
 # OS
 .DS_Store
 Thumbs.db
