@@ -286,6 +286,8 @@ body {
 }
 .hero-facts {
   margin: 0;
+  padding: 0;
+  list-style: none;
   color: var(--slate);
   font-size: 0.98rem;
 }
@@ -295,11 +297,6 @@ body {
 }
 .hero-facts li + li {
   margin-top: 0.3rem;
-}
-.hero-facts ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 .hero-facts li {
   padding-left: 1.35rem;
@@ -451,6 +448,11 @@ body {
 .step:first-child {
   border-top: 0;
   padding-top: 0.25rem;
+}
+.step > *,
+.rule > *,
+.hero-grid > * {
+  min-width: 0;
 }
 .step-text h3 {
   margin: 0 0 0.5rem;
@@ -738,6 +740,18 @@ table.taxonomy td {
   }
   .site-nav a {
     padding-inline: 0.45rem;
+  }
+  .terminal pre {
+    font-size: 0.8rem;
+  }
+  .command {
+    font-size: 0.84rem;
+  }
+  table.taxonomy {
+    min-width: 0;
+  }
+  table.taxonomy td {
+    font-size: 0.82rem;
   }
 }
 
