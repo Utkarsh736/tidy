@@ -1,39 +1,36 @@
-# Tidy landing page
+# Tidy website
 
-Static site. No build step. Serve this folder as the site root.
+The landing page for tidy. Plain HTML, CSS, and a small script for the
+copy buttons. No build step: serve this folder and you are done.
 
-## Run locally
+## Preview locally
+
+From the repository root:
 
 ```bash
 python3 -m http.server 8000 --directory site
 ```
 
-Then open http://localhost:8000.
+Open http://localhost:8000. (The folder name is `site` with no trailing
+dot. A trailing dot points at a folder that does not exist and every
+page comes back as a 404.)
 
 ## Deploy
 
-GitHub Pages: Settings, then Pages, then deploy from a branch with the
-folder set to `/site`. The `.nojekyll` file in this folder stops GitHub
-Pages from running the HTML through Jekyll.
+GitHub Pages: repository Settings, then Pages, then deploy from a
+branch with the folder set to `/site`. The `.nojekyll` file in this
+folder stops GitHub Pages from running the page through Jekyll.
 
-Cloudflare Pages: set the build output directory to `site` and leave the
-build command empty. Every asset path in `index.html` is relative, so the
-same files work under a subpath.
+Cloudflare Pages: set the build output directory to `site` and leave
+the build command empty. Every path in `index.html` is relative, so
+the same files work unchanged.
 
-## Files
+## What's in here
 
-- `index.html` — the whole page. Works with JavaScript disabled.
-- `assets/site.css` — all styles.
-- `assets/site.js` — copy buttons only. The page works without it.
-- `assets/tidy-demo.mp4` — the 47 second demo (copy of `demo/tidy-demo.mp4`).
-- `assets/poster.jpg` — video poster frame.
-- `assets/fonts/` — IBM Plex Sans and IBM Plex Mono, copied from
+- `index.html`, the whole page. It works with JavaScript disabled;
+  the script only powers the copy buttons.
+- `assets/`, styles, script, fonts, favicon, and the demo video.
+- `assets/tidy-demo.mp4` is a copy of `demo/tidy-demo.mp4` in the
+  repository root. Edit the demo there, then copy it over.
+- `assets/fonts/` holds IBM Plex Sans and IBM Plex Mono from
   `demo/media/` (SIL Open Font License, see `demo/OFL.txt`).
-
-## Content rules
-
-Every command and claim on the page matches the CLI in `src/tidy/` at
-0.1.0: heuristics only, extension map, size plus hash duplicates,
-quarantine under `.tidy/trash/`, journal at `.tidy/journal.jsonl`. No
-PyPI package exists for tidy yet, so the install section shows the
-source build only.
